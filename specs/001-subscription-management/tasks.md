@@ -8,13 +8,13 @@
 
 **Purpose**: Create the solution, application projects, test projects, and base project structure.
 
-- [ ] T001 Create the solution file `RSSFeedReader.sln` at the repository root.
-- [ ] T002 Create the ASP.NET Core Web API project `backend/RSSFeedReader.Api/RSSFeedReader.Api.csproj` with the .NET 10 SDK.
-- [ ] T003 [P] Create the Blazor WebAssembly project `frontend/RSSFeedReader.UI/RSSFeedReader.UI.csproj` with the .NET 10 SDK.
-- [ ] T004 [P] Create the xUnit backend test project `tests/RSSFeedReader.Api.Tests/RSSFeedReader.Api.Tests.csproj`.
-- [ ] T005 [P] Create the bUnit frontend test project `tests/RSSFeedReader.UI.Tests/RSSFeedReader.UI.Tests.csproj`.
-- [ ] T006 Add all four projects to `RSSFeedReader.sln` and configure restore/build for the solution.
-- [ ] T007 Create the planned source directories `backend/RSSFeedReader.Api/Models/`, `backend/RSSFeedReader.Api/Services/`, `frontend/RSSFeedReader.UI/Services/`, `frontend/RSSFeedReader.UI/Pages/`, and `frontend/RSSFeedReader.UI/Layout/`.
+- [X] T001 Create the solution file `RSSFeedReader.sln` at the repository root.
+- [X] T002 Create the ASP.NET Core Web API project `backend/RSSFeedReader.Api/RSSFeedReader.Api.csproj` with the .NET 10 SDK.
+- [X] T003 [P] Create the Blazor WebAssembly project `frontend/RSSFeedReader.UI/RSSFeedReader.UI.csproj` with the .NET 10 SDK.
+- [X] T004 [P] Create the xUnit backend test project `tests/RSSFeedReader.Api.Tests/RSSFeedReader.Api.Tests.csproj`.
+- [X] T005 [P] Create the bUnit frontend test project `tests/RSSFeedReader.UI.Tests/RSSFeedReader.UI.Tests.csproj`.
+- [X] T006 Add all four projects to `RSSFeedReader.sln` and configure restore/build for the solution.
+- [X] T007 Create the planned source directories `backend/RSSFeedReader.Api/Models/`, `backend/RSSFeedReader.Api/Services/`, `frontend/RSSFeedReader.UI/Services/`, `frontend/RSSFeedReader.UI/Pages/`, and `frontend/RSSFeedReader.UI/Layout/`.
 
 ---
 
@@ -24,14 +24,14 @@
 
 **CRITICAL**: No user story implementation can begin until this phase is complete.
 
-- [ ] T008 Configure backend listening on `http://localhost:5151` and frontend launch on `http://localhost:5213` in `backend/RSSFeedReader.Api/Properties/launchSettings.json` and `frontend/RSSFeedReader.UI/Properties/launchSettings.json`.
-- [ ] T009 Configure the frontend API base address in `frontend/RSSFeedReader.UI/wwwroot/appsettings.json` and load it through `frontend/RSSFeedReader.UI/Program.cs`.
-- [ ] T010 Configure an explicit frontend CORS origin policy for `http://localhost:5213` in `backend/RSSFeedReader.Api/Program.cs`.
-- [ ] T011 Implement the shared `Subscription` response model in `backend/RSSFeedReader.Api/Models/Subscription.cs`, satisfying `data-model.md` `Subscription.id` and `Subscription.url` required fields.
-- [ ] T012 Implement the thread-safe in-memory subscription store service and normalized-key lookup in `backend/RSSFeedReader.Api/Services/SubscriptionStore.cs`, satisfying `data-model.md` `Subscription.normalizedKey` uniqueness and `Subscription.url` trimming rules.
-- [ ] T013 Register the subscription store as a singleton and configure the ASP.NET Core JSON and routing baseline in `backend/RSSFeedReader.Api/Program.cs`.
-- [ ] T014 Implement the frontend HTTP subscription service abstraction in `frontend/RSSFeedReader.UI/Services/SubscriptionService.cs`.
-- [ ] T015 Remove template demo routes and components and establish the `frontend/RSSFeedReader.UI/Pages/` and `frontend/RSSFeedReader.UI/Layout/` baseline before MVP page implementation.
+- [X] T008 Configure backend listening on `http://localhost:5151` and frontend launch on `http://localhost:5213` in `backend/RSSFeedReader.Api/Properties/launchSettings.json` and `frontend/RSSFeedReader.UI/Properties/launchSettings.json`.
+- [X] T009 Configure the frontend API base address in `frontend/RSSFeedReader.UI/wwwroot/appsettings.json` and load it through `frontend/RSSFeedReader.UI/Program.cs`.
+- [X] T010 Configure an explicit frontend CORS origin policy for `http://localhost:5213` in `backend/RSSFeedReader.Api/Program.cs`.
+- [X] T011 Implement the shared `Subscription` response model in `backend/RSSFeedReader.Api/Models/Subscription.cs`, satisfying `data-model.md` `Subscription.id` and `Subscription.url` required fields.
+- [X] T012 Implement the thread-safe in-memory subscription store service and normalized-key lookup in `backend/RSSFeedReader.Api/Services/SubscriptionStore.cs`, satisfying `data-model.md` `Subscription.normalizedKey` uniqueness and `Subscription.url` trimming rules.
+- [X] T013 Register the subscription store as a singleton and configure the ASP.NET Core JSON and routing baseline in `backend/RSSFeedReader.Api/Program.cs`.
+- [X] T014 Implement the frontend HTTP subscription service abstraction in `frontend/RSSFeedReader.UI/Services/SubscriptionService.cs`.
+- [X] T015 Remove template demo routes and components and establish the `frontend/RSSFeedReader.UI/Pages/` and `frontend/RSSFeedReader.UI/Layout/` baseline before MVP page implementation.
 
 **Checkpoint**: Foundation ready - backend and frontend infrastructure is available for independent user stories.
 
@@ -45,18 +45,18 @@
 
 ### Tests for User Story 1
 
-- [ ] T016 [P] [US1] Add xUnit tests for empty, whitespace-only, duplicate, and valid trimmed add behavior in `tests/RSSFeedReader.Api.Tests/SubscriptionStoreTests.cs`.
-- [ ] T017 [P] [US1] Add API contract tests for `POST /api/subscriptions` 201, 400 empty, and 400 duplicate responses in `tests/RSSFeedReader.Api.Tests/SubscriptionsApiTests.cs`.
-- [ ] T018 [P] [US1] Add bUnit tests for valid submission and inline empty/duplicate errors in `tests/RSSFeedReader.UI.Tests/SubscriptionsPageTests.cs`.
+- [X] T016 [P] [US1] Add xUnit tests for empty, whitespace-only, duplicate, and valid trimmed add behavior in `tests/RSSFeedReader.Api.Tests/SubscriptionStoreTests.cs`.
+- [X] T017 [P] [US1] Add API contract tests for `POST /api/subscriptions` 201, 400 empty, and 400 duplicate responses in `tests/RSSFeedReader.Api.Tests/SubscriptionsApiTests.cs`.
+- [X] T018 [P] [US1] Add bUnit tests for valid submission and inline empty/duplicate errors in `tests/RSSFeedReader.UI.Tests/SubscriptionsPageTests.cs`.
 
 ### Implementation for User Story 1
 
-- [ ] T019 [US1] Implement `POST /api/subscriptions` with the add request model and contract responses in `backend/RSSFeedReader.Api/Program.cs`.
-- [ ] T020 [US1] Implement empty and duplicate validation in `backend/RSSFeedReader.Api/Services/SubscriptionStore.cs` using canonical rules for `data-model.md` `Subscription.url` and `Subscription.normalizedKey`.
-- [ ] T021 [US1] Generate opaque subscription IDs and return the trimmed display URL from `backend/RSSFeedReader.Api/Models/Subscription.cs`, satisfying `data-model.md` `Subscription.id` and `Subscription.url`.
-- [ ] T022 [US1] Add `POST` support to `frontend/RSSFeedReader.UI/Services/SubscriptionService.cs` and deserialize API error responses.
-- [ ] T023 [US1] Implement the add form and inline error presentation on `frontend/RSSFeedReader.UI/Pages/Home.razor`.
-- [ ] T024 [US1] Clear the inline error after editing and update the main subscription view immediately after a successful add in `frontend/RSSFeedReader.UI/Pages/Home.razor`.
+- [X] T019 [US1] Implement `POST /api/subscriptions` with the add request model and contract responses in `backend/RSSFeedReader.Api/Program.cs`.
+- [X] T020 [US1] Implement empty and duplicate validation in `backend/RSSFeedReader.Api/Services/SubscriptionStore.cs` using canonical rules for `data-model.md` `Subscription.url` and `Subscription.normalizedKey`.
+- [X] T021 [US1] Generate opaque subscription IDs and return the trimmed display URL from `backend/RSSFeedReader.Api/Models/Subscription.cs`, satisfying `data-model.md` `Subscription.id` and `Subscription.url`.
+- [X] T022 [US1] Add `POST` support to `frontend/RSSFeedReader.UI/Services/SubscriptionService.cs` and deserialize API error responses.
+- [X] T023 [US1] Implement the add form and inline error presentation on `frontend/RSSFeedReader.UI/Pages/Home.razor`.
+- [X] T024 [US1] Clear the inline error after editing and update the main subscription view immediately after a successful add in `frontend/RSSFeedReader.UI/Pages/Home.razor`.
 
 **Checkpoint**: User Story 1 is independently functional: valid, empty, duplicate, and trimmed submissions are handled correctly.
 
@@ -70,17 +70,17 @@
 
 ### Tests for User Story 2
 
-- [ ] T025 [P] [US2] Add xUnit tests for empty and complete session list responses from the in-memory store in `tests/RSSFeedReader.Api.Tests/SubscriptionStoreTests.cs`.
-- [ ] T026 [P] [US2] Add API contract tests for `GET /api/subscriptions` and CORS behavior in `tests/RSSFeedReader.Api.Tests/SubscriptionsApiTests.cs`.
-- [ ] T027 [P] [US2] Add bUnit tests for the initial empty state and complete list rendering in `tests/RSSFeedReader.UI.Tests/SubscriptionsPageTests.cs`.
+- [X] T025 [P] [US2] Add xUnit tests for empty and complete session list responses from the in-memory store in `tests/RSSFeedReader.Api.Tests/SubscriptionStoreTests.cs`.
+- [X] T026 [P] [US2] Add API contract tests for `GET /api/subscriptions` and CORS behavior in `tests/RSSFeedReader.Api.Tests/SubscriptionsApiTests.cs`.
+- [X] T027 [P] [US2] Add bUnit tests for the initial empty state and complete list rendering in `tests/RSSFeedReader.UI.Tests/SubscriptionsPageTests.cs`.
 
 ### Implementation for User Story 2
 
-- [ ] T028 [US2] Implement `GET /api/subscriptions` to return accepted subscriptions in `backend/RSSFeedReader.Api/Program.cs`.
-- [ ] T029 [US2] Return a stable snapshot of `data-model.md` `Subscription.id` and `Subscription.url` values from the store in `backend/RSSFeedReader.Api/Services/SubscriptionStore.cs`.
-- [ ] T030 [US2] Add `GET` support to `frontend/RSSFeedReader.UI/Services/SubscriptionService.cs`.
-- [ ] T031 [US2] Render the subscription list and a clearly labeled empty state on `frontend/RSSFeedReader.UI/Pages/Home.razor`.
-- [ ] T032 [US2] Load current-session subscriptions when `frontend/RSSFeedReader.UI/Pages/Home.razor` initializes and refresh after successful additions.
+- [X] T028 [US2] Implement `GET /api/subscriptions` to return accepted subscriptions in `backend/RSSFeedReader.Api/Program.cs`.
+- [X] T029 [US2] Return a stable snapshot of `data-model.md` `Subscription.id` and `Subscription.url` values from the store in `backend/RSSFeedReader.Api/Services/SubscriptionStore.cs`.
+- [X] T030 [US2] Add `GET` support to `frontend/RSSFeedReader.UI/Services/SubscriptionService.cs`.
+- [X] T031 [US2] Render the subscription list and a clearly labeled empty state on `frontend/RSSFeedReader.UI/Pages/Home.razor`.
+- [X] T032 [US2] Load current-session subscriptions when `frontend/RSSFeedReader.UI/Pages/Home.razor` initializes and refresh after successful additions.
 
 **Checkpoint**: User Stories 1 and 2 are both independently functional and the subscription-management loop is complete.
 
@@ -90,13 +90,13 @@
 
 **Purpose**: Finish configuration consistency, documentation, build/test validation, and MVP scope checks.
 
-- [ ] T033 [P] Add package references for xUnit and bUnit and any required test helpers to `tests/RSSFeedReader.Api.Tests/RSSFeedReader.Api.Tests.csproj` and `tests/RSSFeedReader.UI.Tests/RSSFeedReader.UI.Tests.csproj`.
-- [ ] T034 [P] Add test packages and project references only as needed to the backend/frontend application projects and solution.
-- [ ] T035 Verify no accidental feed fetching, parsing, persistence, removal, editing, sorting, or filtering code was added across `backend/` and `frontend/`.
-- [ ] T036 Run `dotnet restore RSSFeedReader.sln`, `dotnet build RSSFeedReader.sln`, and the complete solution test command.
-- [ ] T037 Run the backend and frontend startup sequence from `specs/001-subscription-management/quickstart.md` and verify configured ports and CORS behavior.
-- [ ] T038 Perform the API smoke test and manual add/view/duplicate/empty/restart scenarios documented in `specs/001-subscription-management/quickstart.md`.
-- [ ] T039 Update `README.md` with the final build, startup, test, and MVP usage instructions.
+- [X] T033 [P] Add package references for xUnit and bUnit and any required test helpers to `tests/RSSFeedReader.Api.Tests/RSSFeedReader.Api.Tests.csproj` and `tests/RSSFeedReader.UI.Tests/RSSFeedReader.UI.Tests.csproj`.
+- [X] T034 [P] Add test packages and project references only as needed to the backend/frontend application projects and solution.
+- [X] T035 Verify no accidental feed fetching, parsing, persistence, removal, editing, sorting, or filtering code was added across `backend/` and `frontend/`.
+- [X] T036 Run `dotnet restore RSSFeedReader.sln`, `dotnet build RSSFeedReader.sln`, and the complete solution test command.
+- [X] T037 Run the backend and frontend startup sequence from `specs/001-subscription-management/quickstart.md` and verify configured ports and CORS behavior.
+- [X] T038 Perform the API smoke test and manual add/view/duplicate/empty/restart scenarios documented in `specs/001-subscription-management/quickstart.md`.
+- [X] T039 Update `README.md` with the final build, startup, test, and MVP usage instructions.
 
 ---
 

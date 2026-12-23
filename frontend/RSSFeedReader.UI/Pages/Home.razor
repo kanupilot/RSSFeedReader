@@ -1,0 +1,69 @@
+@page "/"
+@using RSSFeedReader.UI.Services
+@inject SubscriptionService SubscriptionService
+
+<PageTitle>Subscriptions</PageTitle>
+
+<h1>Subscriptions</h1>
+
+<EditForm Model="this" OnValidSubmit="AddSubscriptionAsync">
+    <div>
+        <label for="feed-url">Feed URL</label>
+        <InputText id="feed-url" @bind-Value="Url" @oninput="ClearError" />
+    </div>
+    <button type="submit">Add subscription</button>
+</EditForm>
+
+@if (!string.IsNullOrEmpty(ErrorMessage))
+{
+    <p class="inline-error" role="alert">@ErrorMessage</p>
+}
+
+@if (Subscriptions.Count == 0)
+{
+    <p>No subscriptions have been added.</p>
+}
+else
+{
+    <ul>
+        @foreach (var subscription in Subscriptions)
+        {
+            <li>@subscription.Url</li>
+        }
+    </ul>
+}
+
+@code {
+    private string? Url { get; set; }
+    private string? ErrorMessage { get; set; }
+    private List<Subscription> Subscriptions { get; } = [];
+
+    protected override async Task OnInitializedAsync()
+    {
+        await LoadSubscriptionsAsync();
+    }
+
+    private async Task AddSubscriptionAsync()
+    {
+        var result = await SubscriptionService.AddSubscriptionAsync(Url);
+        if (!result.IsSuccess)
+        {
+            ErrorMessage = result.Error;
+            return;
+        }
+
+        ErrorMessage = null;
+        await LoadSubscriptionsAsync();
+    }
+
+    private async Task LoadSubscriptionsAsync()
+    {
+        Subscriptions.Clear();
+        Subscriptions.AddRange(await SubscriptionService.GetSubscriptionsAsync());
+    }
+
+    private void ClearError(ChangeEventArgs _)
+    {
+        ErrorMessage = null;
+    }
+}
